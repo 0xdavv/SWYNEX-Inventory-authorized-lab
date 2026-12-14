@@ -1,0 +1,2 @@
+line_number,alert_id,asset,reason,raw_row
+25,ALERT-0024,LAB-09,asset 'LAB-09' not in lab register,ALERT-0024|2026-01-02T07:00:00Z|LAB-09|policy_denied|high|lab-gateway

@@ -1,0 +1,18 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T02_blank_asset.csv",
+  "rows_read": 24,
+  "accepted": 23,
+  "rejected": 1,
+  "asset_alert_counts": {
+    "LAB-01": 9,
+    "LAB-02": 6,
+    "LAB-03": 8
+  },
+  "rejected_rows": [
+    {
+      "line": 6,
+      "alert_id": "ALERT-0005",
+      "reason": "blank asset"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "input_file": "C:\\Users\\adenu\\Desktop\\SWYNEX_TASK_01\\input\\practice-data.csv",
+  "rows_read": 24,
+  "accepted": 24,
+  "rejected": 0,
+  "asset_alert_counts": {
+    "LAB-01": 9,
+    "LAB-02": 7,
+    "LAB-03": 8
+  },
+  "rejected_rows": []
+}

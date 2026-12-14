@@ -1,0 +1,9 @@
+Input file : practice-data.csv
+Rows read  : 24
+Accepted   : 24
+Rejected   : 0
+Alerts per registered asset:
+  LAB-01: 9 (high 3, medium 2, low 4)
+  LAB-02: 7 (high 2, medium 1, low 4)
+  LAB-03: 8 (high 1, medium 7, low 0)
+Wrote /mnt/user-data/outputs/task01-inventory/output/inventory.csv

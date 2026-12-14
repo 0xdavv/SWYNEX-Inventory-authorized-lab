@@ -1,0 +1,18 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T03_bad_severity.csv",
+  "rows_read": 24,
+  "accepted": 23,
+  "rejected": 1,
+  "asset_alert_counts": {
+    "LAB-01": 8,
+    "LAB-02": 7,
+    "LAB-03": 8
+  },
+  "rejected_rows": [
+    {
+      "line": 12,
+      "alert_id": "ALERT-0011",
+      "reason": "severity 'critical' not in allowed list"
+    }
+  ]
+}

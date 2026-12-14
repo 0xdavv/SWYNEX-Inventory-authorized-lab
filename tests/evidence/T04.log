@@ -1,0 +1,9 @@
+$ C:\Users\adenu\AppData\Local\Python\pythoncore-3.14-64\python.exe build_inventory.py --input tests/inputs/synthetic_T04_header_only.csv --outdir tests/runs/T04
+ERROR: input has a header but no data rows. No inventory written, because an all-zero inventory could be mistaken for 'no alerts happened'.
+exit code: 3
+
+--- rejects.csv ---
+(not written)
+
+--- inventory.csv ---
+(not written)

@@ -1,0 +1,24 @@
+$ C:\Users\adenu\AppData\Local\Python\pythoncore-3.14-64\python.exe build_inventory.py --input tests/inputs/synthetic_T03_bad_severity.csv --outdir tests/runs/T03
+Input file : synthetic_T03_bad_severity.csv
+Rows read  : 24
+Accepted   : 23
+Rejected   : 1
+Alerts per registered asset:
+  LAB-01: 8 (high 2, medium 2, low 4)
+  LAB-02: 7 (high 2, medium 1, low 4)
+  LAB-03: 8 (high 1, medium 7, low 0)
+REJECTED line 12 ALERT-0011: severity 'critical' not in allowed list
+Wrote tests\runs\T03\inventory.csv
+exit code: 0
+
+--- rejects.csv ---
+line_number,alert_id,asset,reason,raw_row
+12,ALERT-0011,LAB-01,severity 'critical' not in allowed list,ALERT-0011|2026-01-01T18:00:00Z|LAB-01|health_check|critical|lab-service
+
+
+--- inventory.csv ---
+asset_id,hostname,role,owner_name,owner_role,criticality,location,alert_count,high,medium,low,event_types_seen,sources_seen,first_seen,last_seen,high_alert_ids,data_label
+LAB-01,lab-gw-01,Lab gateway and VPN host,Amara Okeke (synthetic),Lab Network Lead,high,Rack A (fictional),8,2,2,4,health_check;login_failed;policy_denied,lab-endpoint;lab-gateway;lab-service,2026-01-01T10:00:00Z,2026-01-02T06:00:00Z,ALERT-0014;ALERT-0023,synthetic
+LAB-02,lab-app-01,Practice application server,Tunde Bello (synthetic),Application Owner,medium,Rack B (fictional),7,2,1,4,health_check;login_failed;policy_denied,lab-endpoint;lab-gateway;lab-service,2026-01-01T11:00:00Z,2026-01-02T07:00:00Z,ALERT-0016;ALERT-0024,synthetic
+LAB-03,lab-ws-01,Analyst practice workstation,Ngozi Eze (synthetic),Lab Desktop Support,low,Desk area (fictional),8,1,7,0,health_check;login_failed;policy_denied,lab-endpoint;lab-gateway;lab-service,2026-01-01T08:00:00Z,2026-01-02T05:00:00Z,ALERT-0018,synthetic
+
