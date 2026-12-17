@@ -1,0 +1,4 @@
+window_start,window_end,alert_count,assets_active,high,medium,low,assets_with_high,flag
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,1,1,0,0,1,0,
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,2,1,0,0,2,0,
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,1,1,0,0,1,0,

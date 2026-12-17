@@ -1,0 +1,32 @@
+$ C:\Python314\python.exe analyze_alerts.py --input tests/inputs/synthetic_T05_window_boundaries.csv --outdir tests/runs/T05
+Input file     : synthetic_T05_window_boundaries.csv
+Window size    : 4 hours (UTC, start inclusive, end exclusive)
+Rows read      : 4
+Accepted       : 4
+Rejected       : 0
+Group rows     : 3 (asset x window)
+Windows        : 3
+Reconciliation : DIFFERS from Task 01 inventory (Task 01: {'LAB-01': 9, 'LAB-02': 7, 'LAB-03': 8}, now: {'LAB-01': 4, 'LAB-02': 0, 'LAB-03': 0})
+  2026-01-01T08:00:00Z  alerts 1  assets 1  high 0
+  2026-01-01T12:00:00Z  alerts 2  assets 1  high 0
+  2026-01-01T16:00:00Z  alerts 1  assets 1  high 0
+Wrote results to tests\runs\T05
+exit code: 0
+
+--- alert_analysis.csv ---
+window_start,window_end,asset_id,hostname,owner_name,criticality,alert_count,high,medium,low,highest_severity,event_counts,sources_seen,alert_ids,data_label
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-endpoint,ALERT-0001,synthetic
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,2,0,0,2,low,health_check:2,lab-endpoint,ALERT-0002;ALERT-0003,synthetic
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-endpoint,ALERT-0004,synthetic
+
+
+--- window_summary.csv ---
+window_start,window_end,alert_count,assets_active,high,medium,low,assets_with_high,flag
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,1,1,0,0,1,0,
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,2,1,0,0,2,0,
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,1,1,0,0,1,0,
+
+
+--- rejects.csv ---
+line_number,alert_id,asset,reason,raw_row
+

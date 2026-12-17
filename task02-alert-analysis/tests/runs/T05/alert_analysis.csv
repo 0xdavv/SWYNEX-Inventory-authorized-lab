@@ -1,0 +1,4 @@
+window_start,window_end,asset_id,hostname,owner_name,criticality,alert_count,high,medium,low,highest_severity,event_counts,sources_seen,alert_ids,data_label
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-endpoint,ALERT-0001,synthetic
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,2,0,0,2,low,health_check:2,lab-endpoint,ALERT-0002;ALERT-0003,synthetic
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-endpoint,ALERT-0004,synthetic

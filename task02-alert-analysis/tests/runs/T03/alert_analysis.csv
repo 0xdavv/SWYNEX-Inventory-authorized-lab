@@ -1,0 +1,17 @@
+window_start,window_end,asset_id,hostname,owner_name,criticality,alert_count,high,medium,low,highest_severity,event_counts,sources_seen,alert_ids,data_label
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,1,0,medium,health_check:1,lab-endpoint,ALERT-0003,synthetic
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,LAB-02,lab-app-01,Tunde Bello (synthetic),medium,1,0,1,0,medium,login_failed:1,lab-gateway,ALERT-0004,synthetic
+2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,LAB-03,lab-ws-01,Ngozi Eze (synthetic),low,2,0,2,0,medium,health_check:1;policy_denied:1,lab-endpoint,ALERT-0001;ALERT-0002,synthetic
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-service,ALERT-0007,synthetic
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,LAB-02,lab-app-01,Tunde Bello (synthetic),medium,1,0,0,1,low,policy_denied:1,lab-service,ALERT-0005,synthetic
+2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,LAB-03,lab-ws-01,Ngozi Eze (synthetic),low,2,0,2,0,medium,health_check:1;login_failed:1,lab-gateway;lab-service,ALERT-0006;ALERT-0008,synthetic
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,0,0,1,low,health_check:1,lab-endpoint,ALERT-0009,synthetic
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,LAB-02,lab-app-01,Tunde Bello (synthetic),medium,1,0,0,1,low,health_check:1,lab-service,ALERT-0012,synthetic
+2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,LAB-03,lab-ws-01,Ngozi Eze (synthetic),low,1,0,1,0,medium,login_failed:1,lab-service,ALERT-0010,synthetic
+2026-01-01T20:00:00Z,2026-01-02T00:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,1,1,0,0,high,login_failed:1,lab-gateway,ALERT-0014,synthetic
+2026-01-01T20:00:00Z,2026-01-02T00:00:00Z,LAB-02,lab-app-01,Tunde Bello (synthetic),medium,3,1,0,2,high,login_failed:1;policy_denied:2,lab-endpoint,ALERT-0013;ALERT-0015;ALERT-0016,synthetic
+2026-01-02T00:00:00Z,2026-01-02T04:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,2,0,1,1,medium,health_check:1;login_failed:1,lab-gateway;lab-service,ALERT-0017;ALERT-0020,synthetic
+2026-01-02T00:00:00Z,2026-01-02T04:00:00Z,LAB-03,lab-ws-01,Ngozi Eze (synthetic),low,2,1,1,0,high,login_failed:1;policy_denied:1,lab-endpoint;lab-service,ALERT-0018;ALERT-0019,synthetic
+2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,LAB-01,lab-gw-01,Amara Okeke (synthetic),high,2,1,0,1,high,health_check:1;policy_denied:1,lab-endpoint;lab-gateway,ALERT-0021;ALERT-0023,synthetic
+2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,LAB-02,lab-app-01,Tunde Bello (synthetic),medium,1,1,0,0,high,policy_denied:1,lab-gateway,ALERT-0024,synthetic
+2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,LAB-03,lab-ws-01,Ngozi Eze (synthetic),low,1,0,1,0,medium,health_check:1,lab-service,ALERT-0022,synthetic

@@ -1,0 +1,11 @@
+{
+  "input_file": "C:\\Users\\adenu\\Desktop\\internship-swynex\\task02-alert-analysis\\input\\practice-data.csv",
+  "window_hours": 4,
+  "rows_read": 24,
+  "accepted": 24,
+  "rejected": 0,
+  "group_rows": 16,
+  "windows": 6,
+  "reconciles_with_task01": true,
+  "rejected_rows": []
+}

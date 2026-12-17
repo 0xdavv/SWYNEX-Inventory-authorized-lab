@@ -1,0 +1,12 @@
+$ C:\Python314\python.exe analyze_alerts.py --input tests/inputs/synthetic_T04_header_only.csv --outdir tests/runs/T04
+ERROR: input has a header but no data rows. No output written, because an empty analysis could be mistaken for 'no alerts happened'.
+exit code: 3
+
+--- alert_analysis.csv ---
+(not written)
+
+--- window_summary.csv ---
+(not written)
+
+--- rejects.csv ---
+(not written)

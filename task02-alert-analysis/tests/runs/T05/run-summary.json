@@ -1,0 +1,11 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T05_window_boundaries.csv",
+  "window_hours": 4,
+  "rows_read": 4,
+  "accepted": 4,
+  "rejected": 0,
+  "group_rows": 3,
+  "windows": 3,
+  "reconciles_with_task01": false,
+  "rejected_rows": []
+}
