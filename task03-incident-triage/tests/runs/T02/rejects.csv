@@ -1,0 +1,2 @@
+line_number,alert_id,asset,reason,raw_row
+6,ALERT-0005,,blank asset,ALERT-0005|2026-01-01T12:00:00Z||policy_denied|low|lab-service

@@ -1,0 +1,15 @@
+{
+  "input_file": "input\\practice-data.csv",
+  "rows_read": 24,
+  "accepted": 24,
+  "rejected": 0,
+  "candidates": 16,
+  "bands": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 4,
+    "P4": 5
+  },
+  "reconciles_with_task02": true,
+  "rejected_rows": []
+}

@@ -1,0 +1,21 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T02_blank_asset.csv",
+  "rows_read": 24,
+  "accepted": 23,
+  "rejected": 1,
+  "candidates": 15,
+  "bands": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 4,
+    "P4": 4
+  },
+  "reconciles_with_task02": false,
+  "rejected_rows": [
+    {
+      "line": 6,
+      "alert_id": "ALERT-0005",
+      "reason": "blank asset"
+    }
+  ]
+}

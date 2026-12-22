@@ -1,0 +1,182 @@
+$ C:\Python314\python.exe triage_incidents.py --input input/practice-data.csv --outdir tests/runs/T01
+Input file     : practice-data.csv
+Rows read      : 24
+Accepted       : 24
+Rejected       : 0
+Candidates     : 16
+Priority bands : P1 3, P2 4, P3 4, P4 5
+Task 02 groups : yes
+Ranking:
+   1. CAND-LAB-02-2026010120  score 9  P1  confidence medium
+   2. CAND-LAB-01-2026010204  score 8  P1  confidence medium
+   3. CAND-LAB-01-2026010120  score 8  P1  confidence medium
+   4. CAND-LAB-01-2026010116  score 7  P2  confidence medium
+   5. CAND-LAB-01-2026010200  score 7  P2  confidence low
+   6. CAND-LAB-03-2026010200  score 6  P2  confidence medium
+   7. CAND-LAB-02-2026010204  score 6  P2  confidence medium
+   8. CAND-LAB-03-2026010112  score 4  P3  confidence low
+   9. CAND-LAB-01-2026010108  score 4  P3  confidence low
+  10. CAND-LAB-02-2026010108  score 4  P3  confidence low
+  11. CAND-LAB-03-2026010116  score 4  P3  confidence low
+  12. CAND-LAB-03-2026010108  score 3  P4  confidence low
+  13. CAND-LAB-03-2026010204  score 3  P4  confidence low
+  14. CAND-LAB-01-2026010112  score 3  P4  confidence low
+  15. CAND-LAB-02-2026010116  score 3  P4  confidence low
+  16. CAND-LAB-02-2026010112  score 2  P4  confidence low
+Wrote results to tests\runs\T01
+exit code: 0
+
+--- triage_ranking.csv ---
+rank,candidate_id,asset_id,hostname,window_start,window_end,priority,score,pts_severity,pts_volume,pts_criticality,pts_login_failed,pts_cross_asset_high,highest_severity,alert_count,confidence,related_candidates,evidence,uncertainty,next_step,data_label
+1,CAND-LAB-02-2026010120,LAB-02,lab-app-01,2026-01-01T20:00:00Z,2026-01-02T00:00:00Z,P1,9,4,2,1,1,1,high,3,medium,CAND-LAB-01-2026010120,ALERT-0013 low policy_denied (lab-endpoint) 2026-01-01 20:00Z; ALERT-0015 low policy_denied (lab-endpoint) 2026-01-01 22:00Z; ALERT-0016 high login_failed (lab-endpoint) 2026-01-01 23:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-endpoint reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0012 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.","Next: check authentication logs on lab-app-01 for how many attempts there were, where they came from and whether any succeeded; review what the policy denied on lab-app-01 and whether the same denial repeats.",synthetic
+2,CAND-LAB-01-2026010204,LAB-01,lab-gw-01,2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,P1,8,4,1,2,0,1,high,2,medium,CAND-LAB-02-2026010204,ALERT-0021 low policy_denied (lab-endpoint) 2026-01-02 04:00Z; ALERT-0023 high health_check (lab-gateway) 2026-01-02 06:00Z,"The high rating is the source's own label and cannot be checked from this data. A high health_check may be a service or host fault and not an attack. The data does not say. LAB-02 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0020 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.",Next: review what the policy denied on lab-gw-01 and whether the same denial repeats; check whether lab-gw-01 had a service or host fault at the time.,synthetic
+3,CAND-LAB-01-2026010120,LAB-01,lab-gw-01,2026-01-01T20:00:00Z,2026-01-02T00:00:00Z,P1,8,4,0,2,1,1,high,1,medium,CAND-LAB-02-2026010120,ALERT-0014 high login_failed (lab-gateway) 2026-01-01 21:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-gateway reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-02 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.","Next: check authentication logs on lab-gw-01 for how many attempts there were, where they came from and whether any succeeded.",synthetic
+4,CAND-LAB-01-2026010116,LAB-01,lab-gw-01,2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,P2,7,4,1,2,0,0,high,2,medium,,ALERT-0009 low health_check (lab-endpoint) 2026-01-01 16:00Z; ALERT-0011 high health_check (lab-service) 2026-01-01 18:00Z,The high rating is the source's own label and cannot be checked from this data. A high health_check may be a service or host fault and not an attack. The data does not say.,Next: check whether lab-gw-01 had a service or host fault at the time.,synthetic
+5,CAND-LAB-01-2026010200,LAB-01,lab-gw-01,2026-01-02T00:00:00Z,2026-01-02T04:00:00Z,P2,7,2,1,2,1,1,medium,2,low,CAND-LAB-03-2026010200,ALERT-0017 medium login_failed (lab-gateway) 2026-01-02 00:00Z; ALERT-0020 low health_check (lab-service) 2026-01-02 03:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. LAB-03 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0021 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.","Next: check authentication logs on lab-gw-01 for how many attempts there were, where they came from and whether any succeeded.",synthetic
+6,CAND-LAB-03-2026010200,LAB-03,lab-ws-01,2026-01-02T00:00:00Z,2026-01-02T04:00:00Z,P2,6,4,1,0,1,0,high,2,medium,,ALERT-0018 high policy_denied (lab-endpoint) 2026-01-02 01:00Z; ALERT-0019 medium login_failed (lab-service) 2026-01-02 02:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. The high rating is the source's own label and cannot be checked from this data.","Next: check authentication logs on lab-ws-01 for how many attempts there were, where they came from and whether any succeeded; review what the policy denied on lab-ws-01 and whether the same denial repeats.",synthetic
+7,CAND-LAB-02-2026010204,LAB-02,lab-app-01,2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,P2,6,4,0,1,0,1,high,1,medium,CAND-LAB-01-2026010204,ALERT-0024 high policy_denied (lab-gateway) 2026-01-02 07:00Z,"Only lab-gateway reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.",Next: review what the policy denied on lab-app-01 and whether the same denial repeats.,synthetic
+8,CAND-LAB-03-2026010112,LAB-03,lab-ws-01,2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,P3,4,2,1,0,1,0,medium,2,low,,ALERT-0006 medium health_check (lab-gateway) 2026-01-01 13:00Z; ALERT-0008 medium login_failed (lab-service) 2026-01-01 15:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded.","When time allows: check authentication logs on lab-ws-01 for how many attempts there were, where they came from and whether any succeeded.",synthetic
+9,CAND-LAB-01-2026010108,LAB-01,lab-gw-01,2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,P3,4,2,0,2,0,0,medium,1,low,,ALERT-0003 medium health_check (lab-endpoint) 2026-01-01 10:00Z,"Only lab-endpoint reported this, so no other source backs it up.",When time allows: review the alerts on lab-gw-01.,synthetic
+10,CAND-LAB-02-2026010108,LAB-02,lab-app-01,2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,P3,4,2,0,1,1,0,medium,1,low,,ALERT-0004 medium login_failed (lab-gateway) 2026-01-01 11:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-gateway reported this, so no other source backs it up. ALERT-0005 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.","When time allows: check authentication logs on lab-app-01 for how many attempts there were, where they came from and whether any succeeded.",synthetic
+11,CAND-LAB-03-2026010116,LAB-03,lab-ws-01,2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,P3,4,2,0,0,1,1,medium,1,low,CAND-LAB-01-2026010116,ALERT-0010 medium login_failed (lab-service) 2026-01-01 17:00Z,"login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-service reported this, so no other source backs it up. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.","When time allows: check authentication logs on lab-ws-01 for how many attempts there were, where they came from and whether any succeeded.",synthetic
+12,CAND-LAB-03-2026010108,LAB-03,lab-ws-01,2026-01-01T08:00:00Z,2026-01-01T12:00:00Z,P4,3,2,1,0,0,0,medium,2,low,,ALERT-0001 medium health_check (lab-endpoint) 2026-01-01 08:00Z; ALERT-0002 medium policy_denied (lab-endpoint) 2026-01-01 09:00Z,"Only lab-endpoint reported this, so no other source backs it up.",Keep in the log. No action unless more alerts arrive on this asset.,synthetic
+13,CAND-LAB-03-2026010204,LAB-03,lab-ws-01,2026-01-02T04:00:00Z,2026-01-02T08:00:00Z,P4,3,2,0,0,0,1,medium,1,low,CAND-LAB-01-2026010204;CAND-LAB-02-2026010204,ALERT-0022 medium health_check (lab-service) 2026-01-02 05:00Z,"Only lab-service reported this, so no other source backs it up. LAB-01, LAB-02 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.",Keep in the log. No action unless more alerts arrive on this asset.,synthetic
+14,CAND-LAB-01-2026010112,LAB-01,lab-gw-01,2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,P4,3,1,0,2,0,0,low,1,low,,ALERT-0007 low health_check (lab-service) 2026-01-01 14:00Z,"Only lab-service reported this, so no other source backs it up.",Keep in the log. No action unless more alerts arrive on this asset.,synthetic
+15,CAND-LAB-02-2026010116,LAB-02,lab-app-01,2026-01-01T16:00:00Z,2026-01-01T20:00:00Z,P4,3,1,0,1,0,1,low,1,low,CAND-LAB-01-2026010116,ALERT-0012 low health_check (lab-service) 2026-01-01 19:00Z,"Only lab-service reported this, so no other source backs it up. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0013 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.",Keep in the log. No action unless more alerts arrive on this asset.,synthetic
+16,CAND-LAB-02-2026010112,LAB-02,lab-app-01,2026-01-01T12:00:00Z,2026-01-01T16:00:00Z,P4,2,1,0,1,0,0,low,1,low,,ALERT-0005 low policy_denied (lab-service) 2026-01-01 12:00Z,"Only lab-service reported this, so no other source backs it up. ALERT-0004 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.",Keep in the log. No action unless more alerts arrive on this asset.,synthetic
+
+
+--- rejects.csv ---
+line_number,alert_id,asset,reason,raw_row
+
+
+--- triage_notes.md ---
+# Triage notes
+
+Synthetic practice data only. No real systems, people or customers.
+
+- Input: practice-data.csv (24 rows read, 24 accepted, 0 rejected)
+- Candidates: 16. A candidate is one asset in one 4-hour UTC window with at least one alert.
+- Priority bands: P1 3, P2 4, P3 4, P4 5
+- Same groups as the Task 02 analysis: yes
+
+## Start here
+
+1. CAND-LAB-02-2026010120: LAB-02 (lab-app-01), window starting 2026-01-01T20:00:00Z, score 9, P1, confidence medium
+2. CAND-LAB-01-2026010204: LAB-01 (lab-gw-01), window starting 2026-01-02T04:00:00Z, score 8, P1, confidence medium
+3. CAND-LAB-01-2026010120: LAB-01 (lab-gw-01), window starting 2026-01-01T20:00:00Z, score 8, P1, confidence medium
+
+2 of these sit in the window starting 2026-01-01T20:00:00Z. Read them together: they share a window and each has a high alert.
+
+## How the ranking works
+
+Each candidate gets points. The parts are shown for every candidate in triage_ranking.csv.
+
+| Part | Points |
+|---|---|
+| Highest severity in the candidate | low 1, medium 2, high 4 |
+| Extra alerts | +1 for each alert after the first, at most +2 |
+| Asset criticality (from the invented register) | low 0, medium 1, high 2 |
+| Any login_failed alert | +1 |
+| A different asset had a high alert in the same window | +1 |
+
+Bands: P1 is 8 or more, P2 is 6 to 7, P3 is 4 to 5, P4 is 3 or less.
+
+Ties are broken by highest severity, then more alerts, then earlier window, then asset ID, so the same input always gives the same order.
+
+Confidence means how sure I am that a candidate is worth analyst time, using only what is in the alert data. It is medium when the candidate has a high alert and either two sources reported it or another asset also had a high alert in the window. Otherwise it is low. It is never high, because there is nothing here to confirm what happened.
+
+## P1 and P2 candidates
+
+### Rank 1: CAND-LAB-02-2026010120 (P1, score 9, confidence medium)
+
+- Asset: LAB-02 (lab-app-01), owner Tunde Bello (synthetic), criticality medium
+- Window: 2026-01-01T20:00:00Z to 2026-01-02T00:00:00Z (end not included)
+- Score: severity 4 + extra alerts 2 + criticality 1 + login_failed 1 + other asset high 1 = 9
+- Evidence: ALERT-0013 low policy_denied (lab-endpoint) 2026-01-01 20:00Z; ALERT-0015 low policy_denied (lab-endpoint) 2026-01-01 22:00Z; ALERT-0016 high login_failed (lab-endpoint) 2026-01-01 23:00Z
+- Related (same window, also has a high alert): CAND-LAB-01-2026010120
+- What we do not know: login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-endpoint reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0012 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.
+- Suggested next step: Next: check authentication logs on lab-app-01 for how many attempts there were, where they came from and whether any succeeded; review what the policy denied on lab-app-01 and whether the same denial repeats.
+
+### Rank 2: CAND-LAB-01-2026010204 (P1, score 8, confidence medium)
+
+- Asset: LAB-01 (lab-gw-01), owner Amara Okeke (synthetic), criticality high
+- Window: 2026-01-02T04:00:00Z to 2026-01-02T08:00:00Z (end not included)
+- Score: severity 4 + extra alerts 1 + criticality 2 + login_failed 0 + other asset high 1 = 8
+- Evidence: ALERT-0021 low policy_denied (lab-endpoint) 2026-01-02 04:00Z; ALERT-0023 high health_check (lab-gateway) 2026-01-02 06:00Z
+- Related (same window, also has a high alert): CAND-LAB-02-2026010204
+- What we do not know: The high rating is the source's own label and cannot be checked from this data. A high health_check may be a service or host fault and not an attack. The data does not say. LAB-02 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0020 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.
+- Suggested next step: Next: review what the policy denied on lab-gw-01 and whether the same denial repeats; check whether lab-gw-01 had a service or host fault at the time.
+
+### Rank 3: CAND-LAB-01-2026010120 (P1, score 8, confidence medium)
+
+- Asset: LAB-01 (lab-gw-01), owner Amara Okeke (synthetic), criticality high
+- Window: 2026-01-01T20:00:00Z to 2026-01-02T00:00:00Z (end not included)
+- Score: severity 4 + extra alerts 0 + criticality 2 + login_failed 1 + other asset high 1 = 8
+- Evidence: ALERT-0014 high login_failed (lab-gateway) 2026-01-01 21:00Z
+- Related (same window, also has a high alert): CAND-LAB-02-2026010120
+- What we do not know: login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. Only lab-gateway reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-02 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.
+- Suggested next step: Next: check authentication logs on lab-gw-01 for how many attempts there were, where they came from and whether any succeeded.
+
+### Rank 4: CAND-LAB-01-2026010116 (P2, score 7, confidence medium)
+
+- Asset: LAB-01 (lab-gw-01), owner Amara Okeke (synthetic), criticality high
+- Window: 2026-01-01T16:00:00Z to 2026-01-01T20:00:00Z (end not included)
+- Score: severity 4 + extra alerts 1 + criticality 2 + login_failed 0 + other asset high 0 = 7
+- Evidence: ALERT-0009 low health_check (lab-endpoint) 2026-01-01 16:00Z; ALERT-0011 high health_check (lab-service) 2026-01-01 18:00Z
+- What we do not know: The high rating is the source's own label and cannot be checked from this data. A high health_check may be a service or host fault and not an attack. The data does not say.
+- Suggested next step: Next: check whether lab-gw-01 had a service or host fault at the time.
+
+### Rank 5: CAND-LAB-01-2026010200 (P2, score 7, confidence low)
+
+- Asset: LAB-01 (lab-gw-01), owner Amara Okeke (synthetic), criticality high
+- Window: 2026-01-02T00:00:00Z to 2026-01-02T04:00:00Z (end not included)
+- Score: severity 2 + extra alerts 1 + criticality 2 + login_failed 1 + other asset high 1 = 7
+- Evidence: ALERT-0017 medium login_failed (lab-gateway) 2026-01-02 00:00Z; ALERT-0020 low health_check (lab-service) 2026-01-02 03:00Z
+- Related (same window, also has a high alert): CAND-LAB-03-2026010200
+- What we do not know: login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. LAB-03 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time. ALERT-0021 on the same asset is within an hour across the window edge, so related activity may be split between two candidates.
+- Suggested next step: Next: check authentication logs on lab-gw-01 for how many attempts there were, where they came from and whether any succeeded.
+
+### Rank 6: CAND-LAB-03-2026010200 (P2, score 6, confidence medium)
+
+- Asset: LAB-03 (lab-ws-01), owner Ngozi Eze (synthetic), criticality low
+- Window: 2026-01-02T00:00:00Z to 2026-01-02T04:00:00Z (end not included)
+- Score: severity 4 + extra alerts 1 + criticality 0 + login_failed 1 + other asset high 0 = 6
+- Evidence: ALERT-0018 high policy_denied (lab-endpoint) 2026-01-02 01:00Z; ALERT-0019 medium login_failed (lab-service) 2026-01-02 02:00Z
+- What we do not know: login_failed alerts do not show how many attempts there were, where they came from, or whether a login later succeeded. The high rating is the source's own label and cannot be checked from this data.
+- Suggested next step: Next: check authentication logs on lab-ws-01 for how many attempts there were, where they came from and whether any succeeded; review what the policy denied on lab-ws-01 and whether the same denial repeats.
+
+### Rank 7: CAND-LAB-02-2026010204 (P2, score 6, confidence medium)
+
+- Asset: LAB-02 (lab-app-01), owner Tunde Bello (synthetic), criticality medium
+- Window: 2026-01-02T04:00:00Z to 2026-01-02T08:00:00Z (end not included)
+- Score: severity 4 + extra alerts 0 + criticality 1 + login_failed 0 + other asset high 1 = 6
+- Evidence: ALERT-0024 high policy_denied (lab-gateway) 2026-01-02 07:00Z
+- Related (same window, also has a high alert): CAND-LAB-01-2026010204
+- What we do not know: Only lab-gateway reported this, so no other source backs it up. The high rating is the source's own label and cannot be checked from this data. LAB-01 also had a high alert in the same window. The data cannot show whether the two are linked or just close in time.
+- Suggested next step: Next: review what the policy denied on lab-app-01 and whether the same denial repeats.
+
+## P3 and P4 candidates
+
+| Rank | Candidate | Asset | Window start | Score | Priority |
+|---|---|---|---|---|---|
+| 8 | CAND-LAB-03-2026010112 | LAB-03 | 2026-01-01T12:00:00Z | 4 | P3 |
+| 9 | CAND-LAB-01-2026010108 | LAB-01 | 2026-01-01T08:00:00Z | 4 | P3 |
+| 10 | CAND-LAB-02-2026010108 | LAB-02 | 2026-01-01T08:00:00Z | 4 | P3 |
+| 11 | CAND-LAB-03-2026010116 | LAB-03 | 2026-01-01T16:00:00Z | 4 | P3 |
+| 12 | CAND-LAB-03-2026010108 | LAB-03 | 2026-01-01T08:00:00Z | 3 | P4 |
+| 13 | CAND-LAB-03-2026010204 | LAB-03 | 2026-01-02T04:00:00Z | 3 | P4 |
+| 14 | CAND-LAB-01-2026010112 | LAB-01 | 2026-01-01T12:00:00Z | 3 | P4 |
+| 15 | CAND-LAB-02-2026010116 | LAB-02 | 2026-01-01T16:00:00Z | 3 | P4 |
+| 16 | CAND-LAB-02-2026010112 | LAB-02 | 2026-01-01T12:00:00Z | 2 | P4 |
+
+## What this data cannot tell us
+
+These gaps apply to every candidate above.
+
+- There are no user names, source addresses or outcomes in the alert data, so nothing here shows what actually happened.
+- Severity is the label the source gave each alert. It was not checked independently.
+- There are only 24 alerts over 24 hours and no record of what normal looks like, so there is no baseline to compare against.
+- Owners, hostnames and criticality are invented for the exercise.
+- Scores and cut-offs are my own choices. They rank what to look at first. They do not measure how likely an attack is.
+

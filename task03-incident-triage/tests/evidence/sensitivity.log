@@ -1,0 +1,21 @@
+Real run (LAB-01 high, LAB-02 medium, LAB-03 low)
+  P1: ['CAND-LAB-02-2026010120', 'CAND-LAB-01-2026010204', 'CAND-LAB-01-2026010120']
+
+All three assets equal criticality (medium)
+  P1 candidates : ['CAND-LAB-02-2026010120']
+  top 3 ranks   : ['CAND-LAB-02-2026010120', 'CAND-LAB-03-2026010200', 'CAND-LAB-01-2026010204']
+  band changed vs real run: 5 of 16
+  #1 candidate unchanged: True; same top 3: False
+
+Criticality ignored (0 for all)
+  P1 candidates : ['CAND-LAB-02-2026010120']
+  top 3 ranks   : ['CAND-LAB-02-2026010120', 'CAND-LAB-03-2026010200', 'CAND-LAB-01-2026010204']
+  band changed vs real run: 7 of 16
+  #1 candidate unchanged: True; same top 3: False
+
+Reversed (LAB-03 most critical)
+  P1 candidates : ['CAND-LAB-02-2026010120', 'CAND-LAB-03-2026010200']
+  top 3 ranks   : ['CAND-LAB-02-2026010120', 'CAND-LAB-03-2026010200', 'CAND-LAB-01-2026010204']
+  band changed vs real run: 10 of 16
+  #1 candidate unchanged: True; same top 3: False
+

@@ -1,0 +1,4 @@
+These files are unmodified copies from earlier tasks, kept here so Task 03 can run on its own.
+  lab-register.csv              = task01-inventory/input/lab-register.csv        (synthetic asset owners)
+  task02-alert_analysis.csv     = task02-alert-analysis/output/alert_analysis.csv (Task 02 deliverable)
+All content is synthetic.

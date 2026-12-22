@@ -1,0 +1,3 @@
+alert_id,timestamp,asset,event,severity,source
+ALERT-0001,2026-01-01T13:00:00Z,LAB-01,health_check,low,lab-endpoint
+ALERT-0002,2026-01-01T09:00:00Z,LAB-01,health_check,low,lab-endpoint

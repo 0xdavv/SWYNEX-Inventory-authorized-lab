@@ -1,0 +1,12 @@
+$ C:\Python314\python.exe triage_incidents.py --input tests/inputs/synthetic_T04_header_only.csv --outdir tests/runs/T04
+ERROR: input has a header but no data rows. No output written, because an empty triage could be mistaken for 'nothing to worry about'.
+exit code: 3
+
+--- triage_ranking.csv ---
+(not written)
+
+--- rejects.csv ---
+(not written)
+
+--- triage_notes.md ---
+(not written)

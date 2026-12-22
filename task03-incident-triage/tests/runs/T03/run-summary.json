@@ -1,0 +1,21 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T03_bad_severity.csv",
+  "rows_read": 24,
+  "accepted": 23,
+  "rejected": 1,
+  "candidates": 16,
+  "bands": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 7
+  },
+  "reconciles_with_task02": false,
+  "rejected_rows": [
+    {
+      "line": 12,
+      "alert_id": "ALERT-0011",
+      "reason": "severity 'critical' not in allowed list"
+    }
+  ]
+}

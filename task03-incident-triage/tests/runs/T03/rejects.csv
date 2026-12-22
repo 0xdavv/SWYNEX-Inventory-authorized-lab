@@ -1,0 +1,2 @@
+line_number,alert_id,asset,reason,raw_row
+12,ALERT-0011,LAB-01,severity 'critical' not in allowed list,ALERT-0011|2026-01-01T18:00:00Z|LAB-01|health_check|critical|lab-service

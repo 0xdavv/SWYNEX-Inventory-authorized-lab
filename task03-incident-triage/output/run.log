@@ -1,0 +1,25 @@
+Input file     : practice-data.csv
+Rows read      : 24
+Accepted       : 24
+Rejected       : 0
+Candidates     : 16
+Priority bands : P1 3, P2 4, P3 4, P4 5
+Task 02 groups : yes
+Ranking:
+   1. CAND-LAB-02-2026010120  score 9  P1  confidence medium
+   2. CAND-LAB-01-2026010204  score 8  P1  confidence medium
+   3. CAND-LAB-01-2026010120  score 8  P1  confidence medium
+   4. CAND-LAB-01-2026010116  score 7  P2  confidence medium
+   5. CAND-LAB-01-2026010200  score 7  P2  confidence low
+   6. CAND-LAB-03-2026010200  score 6  P2  confidence medium
+   7. CAND-LAB-02-2026010204  score 6  P2  confidence medium
+   8. CAND-LAB-03-2026010112  score 4  P3  confidence low
+   9. CAND-LAB-01-2026010108  score 4  P3  confidence low
+  10. CAND-LAB-02-2026010108  score 4  P3  confidence low
+  11. CAND-LAB-03-2026010116  score 4  P3  confidence low
+  12. CAND-LAB-03-2026010108  score 3  P4  confidence low
+  13. CAND-LAB-03-2026010204  score 3  P4  confidence low
+  14. CAND-LAB-01-2026010112  score 3  P4  confidence low
+  15. CAND-LAB-02-2026010116  score 3  P4  confidence low
+  16. CAND-LAB-02-2026010112  score 2  P4  confidence low
+Wrote results to /mnt/user-data/outputs/task03-incident-triage/output

@@ -1,0 +1,15 @@
+{
+  "input_file": "tests\\inputs\\synthetic_T05_tied_scores.csv",
+  "rows_read": 2,
+  "accepted": 2,
+  "rejected": 0,
+  "candidates": 2,
+  "bands": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "P4": 2
+  },
+  "reconciles_with_task02": false,
+  "rejected_rows": []
+}
