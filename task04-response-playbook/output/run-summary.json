@@ -1,0 +1,59 @@
+{
+  "triage_file": "/mnt/user-data/outputs/task04-response-playbook/input/baseline/triage_ranking.csv",
+  "rows_read": 16,
+  "accepted": 16,
+  "rejected": 0,
+  "cards": 7,
+  "bands": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 4,
+    "P4": 5
+  },
+  "sections": {
+    "CAND-LAB-02-2026010120": [
+      "login_failed",
+      "policy_denied"
+    ],
+    "CAND-LAB-01-2026010204": [
+      "health_check",
+      "policy_denied"
+    ],
+    "CAND-LAB-01-2026010120": [
+      "login_failed"
+    ],
+    "CAND-LAB-01-2026010116": [
+      "health_check"
+    ],
+    "CAND-LAB-01-2026010200": [
+      "login_failed"
+    ],
+    "CAND-LAB-03-2026010200": [
+      "policy_denied",
+      "login_failed"
+    ],
+    "CAND-LAB-02-2026010204": [
+      "policy_denied"
+    ],
+    "CAND-LAB-03-2026010112": [
+      "login_failed"
+    ],
+    "CAND-LAB-01-2026010108": [],
+    "CAND-LAB-02-2026010108": [
+      "login_failed"
+    ],
+    "CAND-LAB-03-2026010116": [
+      "login_failed"
+    ],
+    "CAND-LAB-03-2026010108": [
+      "policy_denied"
+    ],
+    "CAND-LAB-03-2026010204": [],
+    "CAND-LAB-01-2026010112": [],
+    "CAND-LAB-02-2026010116": [],
+    "CAND-LAB-02-2026010112": [
+      "policy_denied"
+    ]
+  },
+  "rejected_rows": []
+}

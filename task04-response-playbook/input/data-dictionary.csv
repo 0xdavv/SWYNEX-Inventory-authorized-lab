@@ -1,0 +1,7 @@
+field,example,meaning_or_unit
+alert_id,ALERT-0001,Synthetic identifier; preserve as text
+timestamp,2026-01-01T08:00:00Z,ISO date/time
+asset,LAB-03,Asset; fictional practice value
+event,health_check,Event; fictional practice value
+severity,medium,Severity; fictional practice value
+source,lab-endpoint,Source; fictional practice value

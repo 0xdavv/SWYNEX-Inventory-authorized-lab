@@ -1,0 +1,9 @@
+$ /usr/bin/python3 build_playbook.py --triage tests/inputs/synthetic_T04_header_only.csv --outdir tests/runs/T04
+ERROR: triage file has a header but no data rows. No output written, because an empty response plan could be mistaken for 'nothing needs a response'.
+exit code: 3
+
+--- response_plan.csv ---
+(not written)
+
+--- rejects.csv ---
+(not written)

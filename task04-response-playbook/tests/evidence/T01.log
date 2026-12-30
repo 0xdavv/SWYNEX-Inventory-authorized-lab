@@ -1,0 +1,40 @@
+$ /usr/bin/python3 build_playbook.py --triage input/baseline/triage_ranking.csv --outdir tests/runs/T01
+Triage file    : triage_ranking.csv
+Rows read      : 16
+Accepted       : 16
+Rejected       : 0
+Bands          : P1 3, P2 4, P3 4, P4 5
+Response cards : 7 (P1 and P2)
+   1. CAND-LAB-02-2026010120  P1  sections: login_failed, policy_denied
+   2. CAND-LAB-01-2026010204  P1  sections: health_check, policy_denied
+   3. CAND-LAB-01-2026010120  P1  sections: login_failed
+   4. CAND-LAB-01-2026010116  P2  sections: health_check
+   5. CAND-LAB-01-2026010200  P2  sections: login_failed
+   6. CAND-LAB-03-2026010200  P2  sections: policy_denied, login_failed
+   7. CAND-LAB-02-2026010204  P2  sections: policy_denied
+Wrote results to tests/runs/T01
+exit code: 0
+
+--- response_plan.csv ---
+rank,candidate_id,priority,score,asset_id,hostname,owner_role,owner_name,respond_within,notify,playbook_sections,related_candidates,handling_note,data_label
+1,CAND-LAB-02-2026010120,P1,9,LAB-02,lab-app-01,Application Owner,Tunde Bello (synthetic),15 minutes,"The Incident Lead and the asset owner, at the same time.",login_failed;policy_denied,CAND-LAB-01-2026010120,"Handle together with CAND-LAB-01-2026010120 (LAB-01 owner: Lab Network Lead) under one Incident Lead. Notify the owner of each asset involved. Start with login_failed, which holds the high alert. More than one section applies: finish the verify and preserve steps of every section before the first contain step of any section, then ask for approval once.",synthetic
+2,CAND-LAB-01-2026010204,P1,8,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),15 minutes,"The Incident Lead and the asset owner, at the same time.",health_check;policy_denied,CAND-LAB-02-2026010204,"Handle together with CAND-LAB-02-2026010204 (LAB-02 owner: Application Owner) under one Incident Lead. Notify the owner of each asset involved. Start with health_check, which holds the high alert. More than one section applies: finish the verify and preserve steps of every section before the first contain step of any section, then ask for approval once.",synthetic
+3,CAND-LAB-01-2026010120,P1,8,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),15 minutes,"The Incident Lead and the asset owner, at the same time.",login_failed,CAND-LAB-02-2026010120,Handle together with CAND-LAB-02-2026010120 (LAB-02 owner: Application Owner) under one Incident Lead. Notify the owner of each asset involved.,synthetic
+4,CAND-LAB-01-2026010116,P2,7,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),1 hour,The asset owner. The Incident Lead is informed.,health_check,,,synthetic
+5,CAND-LAB-01-2026010200,P2,7,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),1 hour,The asset owner. The Incident Lead is informed.,login_failed,CAND-LAB-03-2026010200,Handle together with CAND-LAB-03-2026010200 (LAB-03 owner: Lab Desktop Support) under one Incident Lead. Notify the owner of each asset involved. Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+6,CAND-LAB-03-2026010200,P2,6,LAB-03,lab-ws-01,Lab Desktop Support,Ngozi Eze (synthetic),1 hour,The asset owner. The Incident Lead is informed.,policy_denied;login_failed,,"Start with policy_denied, which holds the high alert. More than one section applies: finish the verify and preserve steps of every section before the first contain step of any section, then ask for approval once.",synthetic
+7,CAND-LAB-02-2026010204,P2,6,LAB-02,lab-app-01,Application Owner,Tunde Bello (synthetic),1 hour,The asset owner. The Incident Lead is informed.,policy_denied,CAND-LAB-01-2026010204,Handle together with CAND-LAB-01-2026010204 (LAB-01 owner: Lab Network Lead) under one Incident Lead. Notify the owner of each asset involved.,synthetic
+8,CAND-LAB-03-2026010112,P3,4,LAB-03,lab-ws-01,Lab Desktop Support,Ngozi Eze (synthetic),1 working day,The analyst on duty. The asset owner only if the review finds something.,login_failed,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+9,CAND-LAB-01-2026010108,P3,4,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),1 working day,The analyst on duty. The asset owner only if the review finds something.,,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+10,CAND-LAB-02-2026010108,P3,4,LAB-02,lab-app-01,Application Owner,Tunde Bello (synthetic),1 working day,The analyst on duty. The asset owner only if the review finds something.,login_failed,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+11,CAND-LAB-03-2026010116,P3,4,LAB-03,lab-ws-01,Lab Desktop Support,Ngozi Eze (synthetic),1 working day,The analyst on duty. The asset owner only if the review finds something.,login_failed,CAND-LAB-01-2026010116,Handle together with CAND-LAB-01-2026010116 (LAB-01 owner: Lab Network Lead) under one Incident Lead. Notify the owner of each asset involved. Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+12,CAND-LAB-03-2026010108,P4,3,LAB-03,lab-ws-01,Lab Desktop Support,Ngozi Eze (synthetic),Weekly review,No one. It stays in the log.,policy_denied,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+13,CAND-LAB-03-2026010204,P4,3,LAB-03,lab-ws-01,Lab Desktop Support,Ngozi Eze (synthetic),Weekly review,No one. It stays in the log.,,CAND-LAB-01-2026010204;CAND-LAB-02-2026010204,"Handle together with CAND-LAB-01-2026010204 (LAB-01 owner: Lab Network Lead), CAND-LAB-02-2026010204 (LAB-02 owner: Application Owner) under one Incident Lead. Notify the owner of each asset involved. Low confidence in the triage: finish the verify steps before any containment step.",synthetic
+14,CAND-LAB-01-2026010112,P4,3,LAB-01,lab-gw-01,Lab Network Lead,Amara Okeke (synthetic),Weekly review,No one. It stays in the log.,,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+15,CAND-LAB-02-2026010116,P4,3,LAB-02,lab-app-01,Application Owner,Tunde Bello (synthetic),Weekly review,No one. It stays in the log.,,CAND-LAB-01-2026010116,Handle together with CAND-LAB-01-2026010116 (LAB-01 owner: Lab Network Lead) under one Incident Lead. Notify the owner of each asset involved. Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+16,CAND-LAB-02-2026010112,P4,2,LAB-02,lab-app-01,Application Owner,Tunde Bello (synthetic),Weekly review,No one. It stays in the log.,policy_denied,,Low confidence in the triage: finish the verify steps before any containment step.,synthetic
+
+
+--- rejects.csv ---
+line_number,candidate_id,reason
+

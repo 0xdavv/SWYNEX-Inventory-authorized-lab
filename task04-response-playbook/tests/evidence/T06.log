@@ -1,0 +1,9 @@
+$ /usr/bin/python3 build_playbook.py --triage input/baseline/triage_ranking.csv --outdir tests/runs/T06 --rules tests/inputs/rules_T06_missing_P3
+ERROR: playbook rules invalid: escalation_matrix.csv has no row for priority P3. No output written.
+exit code: 6
+
+--- response_plan.csv ---
+(not written)
+
+--- rejects.csv ---
+(not written)

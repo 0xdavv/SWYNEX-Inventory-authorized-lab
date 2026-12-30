@@ -1,0 +1,4 @@
+event_type,applies_when,when_to_use,what_it_means
+login_failed,any,"Use for any candidate with a login_failed alert, at any severity.","A login attempt failed. The data does not say how many attempts there were, where they came from, or whether a login later worked."
+policy_denied,any,"Use for any candidate with a policy_denied alert, at any severity.",A security policy blocked something. The data does not say what was blocked or who tried.
+health_check,high_only,Use only when a health_check alert is rated high. Low and medium health_check alerts follow the priority handling and nothing more.,"A status check reported a problem. It can be a plain fault or a sign of tampering, and the data does not say which."

@@ -1,0 +1,4 @@
+asset_id,hostname,role,owner_name,owner_role,criticality,location,data_label
+LAB-01,lab-gw-01,Lab gateway and VPN host,Amara Okeke (synthetic),Lab Network Lead,high,Rack A (fictional),synthetic
+LAB-02,lab-app-01,Practice application server,Tunde Bello (synthetic),Application Owner,medium,Rack B (fictional),synthetic
+LAB-03,lab-ws-01,Analyst practice workstation,Ngozi Eze (synthetic),Lab Desktop Support,low,Desk area (fictional),synthetic

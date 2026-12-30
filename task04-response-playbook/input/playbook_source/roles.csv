@@ -1,0 +1,4 @@
+role,filled_by,responsibility
+SOC Analyst,On-duty analyst (synthetic),"Runs the verify steps, saves evidence, tells the people listed for the priority band, and keeps the timeline."
+Incident Lead,Kemi Adebayo (synthetic),"Owns the incident. Approves containment steps, decides when to escalate, and signs off the close."
+Lab Manager,Segun Alabi (synthetic),"Receives escalations. Weighs the cost to the lab of isolating a critical asset, and is told when it happens."

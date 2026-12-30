@@ -1,0 +1,1 @@
+rank,candidate_id,asset_id,hostname,window_start,window_end,priority,score,pts_severity,pts_volume,pts_criticality,pts_login_failed,pts_cross_asset_high,highest_severity,alert_count,confidence,related_candidates,evidence,uncertainty,next_step,data_label

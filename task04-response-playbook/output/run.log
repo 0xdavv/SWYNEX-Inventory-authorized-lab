@@ -1,0 +1,14 @@
+Triage file    : triage_ranking.csv
+Rows read      : 16
+Accepted       : 16
+Rejected       : 0
+Bands          : P1 3, P2 4, P3 4, P4 5
+Response cards : 7 (P1 and P2)
+   1. CAND-LAB-02-2026010120  P1  sections: login_failed, policy_denied
+   2. CAND-LAB-01-2026010204  P1  sections: health_check, policy_denied
+   3. CAND-LAB-01-2026010120  P1  sections: login_failed
+   4. CAND-LAB-01-2026010116  P2  sections: health_check
+   5. CAND-LAB-01-2026010200  P2  sections: login_failed
+   6. CAND-LAB-03-2026010200  P2  sections: policy_denied, login_failed
+   7. CAND-LAB-02-2026010204  P2  sections: policy_denied
+Wrote results to /mnt/user-data/outputs/task04-response-playbook/output

@@ -1,0 +1,9 @@
+$ /usr/bin/python3 build_playbook.py --triage input/baseline/triage_ranking.csv --outdir tests/runs/T08 --rules tests/inputs/rules_T08_no_preserve_before_contain
+ERROR: playbook rules invalid: login_failed has a contain step (step 4) before any preserve step. No output written.
+exit code: 6
+
+--- response_plan.csv ---
+(not written)
+
+--- rejects.csv ---
+(not written)

@@ -1,0 +1,4 @@
+These files are unmodified copies from earlier tasks, kept here so Task 04 can run on its own.
+  lab-register.csv      = task01-inventory/input/lab-register.csv          (synthetic asset owners)
+  triage_ranking.csv    = task03-incident-triage/output/triage_ranking.csv (Task 03 deliverable)
+All content is synthetic.

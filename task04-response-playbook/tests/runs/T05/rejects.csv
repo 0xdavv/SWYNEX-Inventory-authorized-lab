@@ -1,0 +1,2 @@
+line_number,candidate_id,reason
+4,CAND-LAB-01-2026010120,event 'file_deleted' has no containment steps in the playbook
